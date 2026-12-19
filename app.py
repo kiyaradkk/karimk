@@ -10,7 +10,7 @@ def main_page():
 def register_page():
     return render_template('register.html')
 
-@app.route('/submit' , methods=['POST'])
+@app.route('/dashboard' , methods=['POST'])
 def submit_page():
     username = request.form.get('username')
     return render_template("dashboard.html" , username=username)
