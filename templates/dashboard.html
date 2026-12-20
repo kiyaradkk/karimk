@@ -3,8 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <title>dashboard</title>
+    <style>
+        .main_button{
+            background-color: rgb(255 106 0 / 0.49);
+            color: #ff6200;
+            border-radius: 8px;
+            height: 40px;
+            width:97px;
+            font-size:17px;
+            transition: all 200ms linear;
+            margin : 0;
+        }
+        .main_button:hover{
+            background-color: rgb(255 98 0);
+            color: #171717;
+        }
+    </style>
 </head>
 <body>
+    <a href="/"><button class = "main_button">main page</button></a>
     <h1 style="color: darkslateblue">Welcome, {{username}}</h1>
 </body>
 </html>
