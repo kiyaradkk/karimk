@@ -75,6 +75,11 @@ def login_page():
 
     return render_template('login.html')
 
+@app.route('/logout' ,  methods = ['GET'])
+def logout_page():
+    session.pop("user_id", None)
+    return redirect(url_for('main_page'))
+
 def check_database():
     try:
         client.admin.command("ping")
