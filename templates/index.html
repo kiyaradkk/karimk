@@ -43,13 +43,34 @@
             background-color: rgb(40 95 244);
             color: #171717;
         }
+        .dashboard_button{
+            background-color: rgb(124 124 124 / 0.49);
+            color: #232323;
+            border-radius: 8px;
+            height: 40px;
+            font-size: 25px;
+            transition: all 200ms linear;
+            margin : 0;
+            width: 130px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dashboard_button:hover{
+            background-color: rgb(124 124 124);
+            color: #000000;
+        }
     </style>
 
 
 </head>
 <body>
-    <a href="/register"><button class = "register_button">register</button></a>
-    <a href="/login"><button class = "login_button">login</button></a>
+    {% if "user_id" in session %}
+        <a href="/dashboard"><button class = "dashboard_button">dashboard</button></a>
+    {% else %}
+        <a href="/register"><button class = "register_button">register</button></a>
+        <a href="/login"><button class = "login_button">login</button></a>
+    {% endif %}
 
     <h1 style="color: dodgerblue ; font-size:100px ; text-align: center ; margin: 0 ;">karimk</h1>
     <p style="color: darkslateblue; text-align: center;font-size:35px">welcome to karimk website!</p>
