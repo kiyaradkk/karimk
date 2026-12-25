@@ -1,8 +1,16 @@
-from flask import Flask , render_template  , request , redirect , url_for , flash
+from flask import Flask , render_template  , request , redirect , url_for , flash , session
 from pymongo import MongoClient
+from bson import ObjectId
 from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash
+import os
+from dotenv import load_dotenv
+
+
+load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = os.getenv("SECRET_KEY")
 
 client = MongoClient("mongodb://localhost:27017/")
 db = client["karimk"]
@@ -39,13 +47,32 @@ def register_page():
 
     return render_template('register.html')
 
-@app.route('/dashboard' , methods=['POST'])
+@app.route('/dashboard' , methods=['GET'])
 def submit_page():
-    username = request.form.get('username')
-    return render_template("dashboard.html" , username=username)
+    if "user_id" not in session:
+        return redirect(url_for('login_page'))
+    object_id = ObjectId(session["user_id"])
+    user = users.find_one({"_id": object_id})
+    if user == None :
+        session.pop("user_id", None)
+        return redirect(url_for('login_page'))
+    else:
+        username = user["username"]
+        return render_template("dashboard.html" , username=username)
 
-@app.route('/login')
+@app.route('/login', methods = ['GET', 'POST'])
 def login_page():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        user = users.find_one({"username": username})
+        if user and check_password_hash(user["password"], password):
+            session["user_id"] = str(user["_id"])
+            return redirect(url_for('submit_page'))
+        else:
+            flash("Invalid email or password.")
+            return redirect(url_for('login_page'))
+
     return render_template('login.html')
 
 def check_database():
@@ -55,7 +82,6 @@ def check_database():
     except Exception as e:
         print("MongoDB connection failed:", e)
 
-app.secret_key = "a-random-secret-for-local-development"
 
 check_database()
 if __name__ == '__main__':
