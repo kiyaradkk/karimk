@@ -26,10 +26,25 @@
             background-color: rgb(255 98 0);
             color: #171717;
         }
+        .logout_button{
+            background-color: rgb(255 0 0 / 0.49);
+            color: #7e0000;
+            border-radius: 8px;
+            height: 40px;
+            width:97px;
+            font-size: 25px;
+            transition: all 200ms linear;
+            margin : 0;
+        }
+        .logout_button:hover{
+            background-color: rgb(255 0 0);
+            color: #171717;
+        }
     </style>
 </head>
 <body>
     <a href="/"><button class = "main_button">main page</button></a>
+    <a href="/logout"><button class = "logout_button">logout</button></a>
     <h1 style="color: darkslateblue">Welcome, {{username}}</h1>
 </body>
 </html>
